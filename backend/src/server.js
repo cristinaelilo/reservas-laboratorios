@@ -1,10 +1,12 @@
-
 const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
 
 const authRoutes = require('./routes/auth.routes');
 const laboratoriosRoutes = require('./routes/laboratorios.routes');
+const solicitudesRoutes = require('./routes/solicitudes.routes');
+const equiposRoutes = require('./routes/equipos.routes');
+const disponibilidadRoutes = require('./routes/disponibilidad.routes');
 const usuariosRoutes = require('./routes/usuarios.routes');
 
 const app = express();
@@ -23,6 +25,15 @@ app.use('/api/auth', authRoutes);
 
 // Rutas de laboratorios
 app.use('/api/laboratorios', laboratoriosRoutes);
+
+// Rutas de solicitudes del Docente
+app.use('/api/solicitudes', solicitudesRoutes);
+
+// Rutas de equipos
+app.use('/api/equipos', equiposRoutes);
+
+// Rutas de disponibilidad
+app.use('/api/disponibilidad', disponibilidadRoutes);
 
 // Rutas de usuarios
 app.use('/api/usuarios', usuariosRoutes);
