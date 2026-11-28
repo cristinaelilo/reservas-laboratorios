@@ -4,6 +4,12 @@ const db = require('../db/connection');
 const obtenerHorario = (id) =>
   db.prepare('SELECT * FROM horarios WHERE id = ?').get(id);
 
+// Franjas de atención de un laboratorio para un día de la semana (1 = lunes ... 7 = domingo)
+const horariosDelDia = (laboratorioId, dia) =>
+  db
+    .prepare('SELECT * FROM horarios WHERE laboratorio_id = ? AND dia_semana = ? ORDER BY hora_inicio')
+    .all(laboratorioId, dia);
+
 const obtenerEquipo = (id) =>
   db.prepare('SELECT * FROM equipos WHERE id = ?').get(id);
 
@@ -59,6 +65,7 @@ const reservasDelUsuarioQueSeCruzan = (usuarioId, fecha, horaInicio, horaFin) =>
 
 module.exports = {
   obtenerHorario,
+  horariosDelDia,
   obtenerEquipo,
   bloqueosQueSeCruzan,
   reservaCompletaAprobada,
