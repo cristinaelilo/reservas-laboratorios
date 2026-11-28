@@ -4,7 +4,10 @@ require('dotenv').config();
 
 const authRoutes = require('./routes/auth.routes');
 const laboratoriosRoutes = require('./routes/laboratorios.routes');
+const solicitudesRoutes = require('./routes/solicitudes.routes');
 const equiposRoutes = require('./routes/equipos.routes');
+const disponibilidadRoutes = require('./routes/disponibilidad.routes');
+
 
 const app = express();
 
@@ -23,8 +26,14 @@ app.use('/api/auth', authRoutes);
 // Rutas de laboratorios
 app.use('/api/laboratorios', laboratoriosRoutes);
 
+// Rutas de solicitudes del Docente
+app.use('/api/solicitudes', solicitudesRoutes);
+
 // Rutas de equipos
 app.use('/api/equipos', equiposRoutes);
+
+// Rutas de disponibilidad
+app.use('/api/disponibilidad', disponibilidadRoutes);
 
 // Iniciar servidor
 const PORT = process.env.PORT || 3000;

@@ -114,4 +114,4 @@ const validarReserva = (datos, { ahora = new Date() } = {}) => {
   return { laboratorio, horario, equipo };
 };
 
-module.exports = { validarReserva, fechaValida, diaSemana };
+module.exports = { validarReserva, fechaValida, diaSemana, aFecha, aHora };
