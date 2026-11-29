@@ -1,13 +1,15 @@
 const express = require('express');
 const service = require('../services/usuarios.service');
 
+const verificarToken = require('../middlewares/auth.middleware');
+const permitirRoles = require('../middlewares/roles.middleware');
+
 const router = express.Router();
 
-// TEMPORAL: reemplazar por el middleware de autenticación y roles cuando D4 esté en main
-const autenticar = (req, res, next) => next();
-const soloAdmin = (req, res, next) => next();
+// Todas las rutas exigen sesión iniciada y rol ADMIN
+router.use(verificarToken, permitirRoles('ADMIN'));
 
-// Wrapper asíncrono para capturar tanto errores síncronos como promesas rechazadas (bcrypt)
+// Wrapper asíncrono para capturar errores síncronos y promesas rechazadas (bcrypt)
 const manejar = (fn) => async (req, res) => {
     try {
         await fn(req, res);
@@ -21,8 +23,6 @@ const manejar = (fn) => async (req, res) => {
 // Listar usuarios (admite ?rol=DOCENTE&busqueda=brandon)
 router.get(
     '/',
-    autenticar,
-    soloAdmin,
     manejar(async (req, res) => {
         const { rol, busqueda } = req.query;
         const lista = service.listarUsuarios({ rol, busqueda });
@@ -33,8 +33,6 @@ router.get(
 // Obtener un usuario por ID
 router.get(
     '/:id',
-    autenticar,
-    soloAdmin,
     manejar(async (req, res) => {
         const usuario = service.obtenerUsuario(req.params.id);
         res.json(usuario);
@@ -44,8 +42,6 @@ router.get(
 // Crear nuevo docente o estudiante
 router.post(
     '/',
-    autenticar,
-    soloAdmin,
     manejar(async (req, res) => {
         const creado = await service.crearUsuario(req.body);
         res.status(201).json(creado);
@@ -55,8 +51,6 @@ router.post(
 // Editar datos de usuario
 router.put(
     '/:id',
-    autenticar,
-    soloAdmin,
     manejar(async (req, res) => {
         const actualizado = await service.actualizarUsuario(req.params.id, req.body);
         res.json(actualizado);
@@ -66,8 +60,6 @@ router.put(
 // Activar o desactivar cuenta sin borrar historial
 router.patch(
     '/:id/estado',
-    autenticar,
-    soloAdmin,
     manejar(async (req, res) => {
         const actualizado = service.cambiarEstadoUsuario(req.params.id, req.body.activo);
         res.json(actualizado);

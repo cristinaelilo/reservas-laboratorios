@@ -1,7 +1,7 @@
 .usuarios-page {
-    padding: 2rem 2.5rem;
-    background-color: #f4f6f9;
-    min-height: 100vh;
+    padding: 0;
+    background-color: transparent;
+    min-height: auto;
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     color: #0f172a;
     text-align: left;

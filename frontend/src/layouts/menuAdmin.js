@@ -3,7 +3,7 @@
 export const opcionesAdmin = [
   { texto: 'Laboratorios', ruta: '/admin/laboratorios' },
   'Reservas',
-  'Usuarios',
+  { texto: 'Usuarios', ruta: '/admin/usuarios' },
   'Equipos',
   'Bloqueos',
   'Incidencias',
