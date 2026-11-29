@@ -2,6 +2,7 @@
 // Un texto = opción sin pantalla todavía. Un objeto { texto, ruta } = opción que navega.
 export const opcionesAdmin = [
   { texto: 'Laboratorios', ruta: '/admin/laboratorios' },
+  { texto: 'Horarios', ruta: '/admin/horarios' },
   'Reservas',
   { texto: 'Usuarios', ruta: '/admin/usuarios' },
   'Equipos',

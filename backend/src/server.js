@@ -8,6 +8,7 @@ const solicitudesRoutes = require('./routes/solicitudes.routes');
 const equiposRoutes = require('./routes/equipos.routes');
 const disponibilidadRoutes = require('./routes/disponibilidad.routes');
 const usuariosRoutes = require('./routes/usuarios.routes');
+const horariosRoutes = require('./routes/horarios.routes')
 
 const app = express();
 
@@ -37,6 +38,9 @@ app.use('/api/disponibilidad', disponibilidadRoutes);
 
 // Rutas de usuarios
 app.use('/api/usuarios', usuariosRoutes);
+
+// Rutas de horarios
+app.use('/api/horarios', horariosRoutes);
 
 // Iniciar servidor
 const PORT = process.env.PORT || 3000;

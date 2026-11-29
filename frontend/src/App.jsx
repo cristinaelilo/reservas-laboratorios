@@ -15,7 +15,8 @@ import DocenteLayout from './layouts/DocenteLayout';
 import EstudianteLayout from './layouts/EstudianteLayout';
 
 import Laboratorios from './pages/admin/Laboratorios';
-import Usuarios from './pages/admin/UsuariosPage';
+import Usuarios from './pages/admin/Usuarios';
+import Horarios from './pages/admin/Horarios';
 
 import './App.css';
 
@@ -60,8 +61,16 @@ function App() {
                 <Usuarios />
               </ProtectedRoute>
             }>
-
           </Route>
+
+          <Route
+            path="/admin/horarios"
+            element={
+              <ProtectedRoute roles={['ADMIN']}>
+                <Horarios />
+              </ProtectedRoute>
+            }
+          />
 
           <Route
             path="/docente"
