@@ -7,7 +7,7 @@ const laboratoriosRoutes = require('./routes/laboratorios.routes');
 const solicitudesRoutes = require('./routes/solicitudes.routes');
 const equiposRoutes = require('./routes/equipos.routes');
 const disponibilidadRoutes = require('./routes/disponibilidad.routes');
-
+const incidenciasRoutes = require('./routes/incidencias.routes');
 
 const app = express();
 
@@ -34,6 +34,9 @@ app.use('/api/equipos', equiposRoutes);
 
 // Rutas de disponibilidad
 app.use('/api/disponibilidad', disponibilidadRoutes);
+
+// Rutas de incidencias
+app.use('/api/incidencias', incidenciasRoutes);
 
 // Iniciar servidor
 const PORT = process.env.PORT || 3000;
