@@ -3,12 +3,20 @@ const cors = require('cors');
 require('dotenv').config();
 
 const authRoutes = require('./routes/auth.routes');
+
 const laboratoriosRoutes = require('./routes/laboratorios.routes');
+
 const solicitudesRoutes = require('./routes/solicitudes.routes');
+
 const equiposRoutes = require('./routes/equipos.routes');
+
 const disponibilidadRoutes = require('./routes/disponibilidad.routes');
+
+const incidenciasRoutes = require('./routes/incidencias.routes');
+
 const usuariosRoutes = require('./routes/usuarios.routes');
-const horariosRoutes = require('./routes/horarios.routes')
+
+const horariosRoutes = require('./routes/horarios.routes');
 
 const app = express();
 
@@ -36,6 +44,8 @@ app.use('/api/equipos', equiposRoutes);
 // Rutas de disponibilidad
 app.use('/api/disponibilidad', disponibilidadRoutes);
 
+// Rutas de incidencias
+app.use('/api/incidencias', incidenciasRoutes);
 // Rutas de usuarios
 app.use('/api/usuarios', usuariosRoutes);
 
