@@ -17,6 +17,10 @@ import EstudianteLayout from './layouts/EstudianteLayout';
 import Laboratorios from './pages/admin/Laboratorios';
 import Usuarios from './pages/admin/Usuarios';
 import Horarios from './pages/admin/Horarios';
+import Equipos from './pages/admin/Equipos';
+import Reservas from './pages/admin/Reservas';
+import Notificaciones from './pages/Notificaciones';
+import Calendario from './pages/Calendario';
 
 import './App.css';
 
@@ -60,14 +64,50 @@ function App() {
               <ProtectedRoute roles={['ADMIN']}>
                 <Usuarios />
               </ProtectedRoute>
-            }>
-          </Route>
+            }
+          />
 
           <Route
             path="/admin/horarios"
             element={
               <ProtectedRoute roles={['ADMIN']}>
                 <Horarios />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/admin/equipos"
+            element={
+              <ProtectedRoute roles={['ADMIN']}>
+                <Equipos />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/admin/reservas"
+            element={
+              <ProtectedRoute roles={['ADMIN']}>
+                <Reservas />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/admin/notificaciones"
+            element={
+              <ProtectedRoute roles={['ADMIN']}>
+                <Notificaciones />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/admin/calendario"
+            element={
+              <ProtectedRoute roles={['ADMIN']}>
+                <Calendario />
               </ProtectedRoute>
             }
           />
@@ -82,10 +122,46 @@ function App() {
           />
 
           <Route
+            path="/docente/notificaciones"
+            element={
+              <ProtectedRoute roles={['DOCENTE']}>
+                <Notificaciones />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/docente/calendario"
+            element={
+              <ProtectedRoute roles={['DOCENTE']}>
+                <Calendario />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
             path="/estudiante"
             element={
               <ProtectedRoute roles={['ESTUDIANTE']}>
                 <EstudianteLayout />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/estudiante/notificaciones"
+            element={
+              <ProtectedRoute roles={['ESTUDIANTE']}>
+                <Notificaciones />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/estudiante/calendario"
+            element={
+              <ProtectedRoute roles={['ESTUDIANTE']}>
+                <Calendario />
               </ProtectedRoute>
             }
           />

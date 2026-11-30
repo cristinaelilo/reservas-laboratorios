@@ -20,9 +20,15 @@ const horariosRoutes = require('./routes/horarios.routes');
 
 const bloqueosRoutes = require('./routes/bloqueos.routes');
 
+const notificacionesRoutes = require('./routes/notificaciones.routes');
+
+const gestionReservasRoutes = require('./routes/gestionReservas.routes');
+
+const calendarioRoutes = require('./routes/calendario.routes');
+
 const app = express();
 
-// Configuración del servidor
+// Configuracion del servidor
 app.use(cors());
 app.use(express.json());
 
@@ -31,7 +37,7 @@ app.get('/api/health', (req, res) => {
   res.json({ ok: true });
 });
 
-// Rutas de autenticación
+// Rutas de autenticacion
 app.use('/api/auth', authRoutes);
 
 // Rutas de laboratorios
@@ -48,6 +54,7 @@ app.use('/api/disponibilidad', disponibilidadRoutes);
 
 // Rutas de incidencias
 app.use('/api/incidencias', incidenciasRoutes);
+
 // Rutas de usuarios
 app.use('/api/usuarios', usuariosRoutes);
 
@@ -56,6 +63,15 @@ app.use('/api/horarios', horariosRoutes);
 
 // Rutas de bloqueos
 app.use('/api/bloqueos', bloqueosRoutes);
+
+// Rutas de notificaciones
+app.use('/api/notificaciones', notificacionesRoutes);
+
+// Rutas de gestion de reservas
+app.use('/api/gestion-reservas', gestionReservasRoutes);
+
+// Rutas del calendario semanal
+app.use('/api/calendario', calendarioRoutes);
 
 // Iniciar servidor
 const PORT = process.env.PORT || 3000;

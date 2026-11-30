@@ -1,6 +1,7 @@
 // Solicitud de laboratorio completo del Docente (C8). Queda PENDIENTE hasta que el Administrador decida.
 const reservasRepo = require('../repositories/reservas.repo');
 const { validarReserva } = require('./reservas.validaciones');
+const avisos = require('./avisos.service');
 
 const error = (status, mensaje) => Object.assign(new Error(mensaje), { status });
 
@@ -34,7 +35,7 @@ const solicitarLaboratorio = (usuario, datos = {}, opciones) => {
     opciones
   );
 
-  return reservasRepo.crear({
+  const reserva = reservasRepo.crear({
     usuario_id: usuario.id,
     laboratorio_id,
     horario_id,
@@ -44,6 +45,14 @@ const solicitarLaboratorio = (usuario, datos = {}, opciones) => {
     motivo,
     estado: 'PENDIENTE',
   });
+
+  // Nueva solicitud: avisa a los administradores
+  avisos.avisarAdministradores(
+    `Nueva solicitud de ${reserva.usuario_nombre}: ${reserva.laboratorio_nombre}, ${reserva.fecha} de ${reserva.hora_inicio} a ${reserva.hora_fin} (${reserva.asignatura})`,
+    { reserva_id: reserva.id }
+  );
+
+  return reserva;
 };
 
 const misReservas = (usuario) => reservasRepo.listarPorUsuario(usuario.id);
