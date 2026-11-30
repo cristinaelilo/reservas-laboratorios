@@ -1,11 +1,8 @@
 export const opcionesDocente = [
   'Laboratorios',
-  'Solicitar reserva',
-  'Mis reservas',
+  { texto: 'Solicitar laboratorio', ruta: '/docente/solicitar' },
+  { texto: 'Mis solicitudes', ruta: '/docente/mis-solicitudes' },
   'Calendario',
-  'Incidencias',
-  {
-    texto: 'Notificaciones',
-    ruta: '/docente/notificaciones'
-  }
+  { texto: 'Reportar incidencia', ruta: '/docente/incidencias' },
+  { texto: 'Notificaciones', ruta: '/docente/notificaciones' }
 ];
