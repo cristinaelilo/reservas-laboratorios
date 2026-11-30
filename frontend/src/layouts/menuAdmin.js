@@ -1,9 +1,11 @@
 // Menú del panel del Administrador.
-// Un texto = opción sin pantalla todavía. Un objeto { texto, ruta } = opción que navega.
+// Un texto = opción sin pantalla todavía.
+// Un objeto { texto, ruta } = opción que navega.
+
 export const opcionesAdmin = [
   { texto: 'Laboratorios', ruta: '/admin/laboratorios' },
   { texto: 'Horarios', ruta: '/admin/horarios' },
-  'Reservas',
+  { texto: 'Reservas', ruta: '/admin/reservas' },
   { texto: 'Usuarios', ruta: '/admin/usuarios' },
   { texto: 'Equipos', ruta: '/admin/equipos' },
   'Bloqueos',
