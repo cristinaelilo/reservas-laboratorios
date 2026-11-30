@@ -22,7 +22,9 @@ const bloqueosRoutes = require('./routes/bloqueos.routes');
 
 const notificacionesRoutes = require('./routes/notificaciones.routes');
 
-const gestionReservasRoutes = require('./routes/gestionReservas.routes');
+const gestionReservasRoutes = require('./routes/gestionReservas.routes'); // Gestiona reservas del admin
+
+const estReservasRoutes = require('./routes/reservas.routes'); // Gestiona reservas de estudiantes
 
 const calendarioRoutes = require('./routes/calendario.routes');
 
@@ -69,6 +71,9 @@ app.use('/api/notificaciones', notificacionesRoutes);
 
 // Rutas de gestion de reservas
 app.use('/api/gestion-reservas', gestionReservasRoutes);
+
+// Rutas de gestión de reservas (estudiantes)
+app.use('/api/reservas', estReservasRoutes);
 
 // Rutas del calendario semanal
 app.use('/api/calendario', calendarioRoutes);
