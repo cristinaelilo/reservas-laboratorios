@@ -22,6 +22,11 @@ import Reservas from './pages/admin/Reservas';
 import Notificaciones from './pages/Notificaciones';
 import Calendario from './pages/Calendario';
 
+import SolicitarLaboratorio from './pages/docente/SolicitarLaboratorio';
+import MisSolicitudes from './pages/docente/MisSolicitudes';
+import ReportarIncidencia from './pages/Incidencias/ReportarIncidencia';
+import GestionIncidencias from './pages/Incidencias/GestionIncidencias';
+
 import './App.css';
 
 function App() {
@@ -95,6 +100,15 @@ function App() {
           />
 
           <Route
+            path="/admin/incidencias"
+            element={
+              <ProtectedRoute roles={['ADMIN']}>
+                <GestionIncidencias />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
             path="/admin/notificaciones"
             element={
               <ProtectedRoute roles={['ADMIN']}>
@@ -122,6 +136,33 @@ function App() {
           />
 
           <Route
+            path="/docente/solicitar"
+            element={
+              <ProtectedRoute roles={['DOCENTE']}>
+                <SolicitarLaboratorio />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/docente/mis-solicitudes"
+            element={
+              <ProtectedRoute roles={['DOCENTE']}>
+                <MisSolicitudes />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/docente/incidencias"
+            element={
+              <ProtectedRoute roles={['DOCENTE']}>
+                <ReportarIncidencia />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
             path="/docente/notificaciones"
             element={
               <ProtectedRoute roles={['DOCENTE']}>
@@ -144,6 +185,15 @@ function App() {
             element={
               <ProtectedRoute roles={['ESTUDIANTE']}>
                 <EstudianteLayout />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/estudiante/incidencias"
+            element={
+              <ProtectedRoute roles={['ESTUDIANTE']}>
+                <ReportarIncidencia />
               </ProtectedRoute>
             }
           />
