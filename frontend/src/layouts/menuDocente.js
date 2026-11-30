@@ -2,7 +2,7 @@ export const opcionesDocente = [
   'Laboratorios',
   'Solicitar reserva',
   'Mis reservas',
-  'Calendario',
+  { texto: 'Calendario', ruta: '/docente/calendario' },
   'Incidencias',
   {
     texto: 'Notificaciones',

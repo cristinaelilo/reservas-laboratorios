@@ -20,6 +20,7 @@ import Horarios from './pages/admin/Horarios';
 import Equipos from './pages/admin/Equipos';
 import Reservas from './pages/admin/Reservas';
 import Notificaciones from './pages/Notificaciones';
+import Calendario from './pages/Calendario';
 
 import './App.css';
 
@@ -103,6 +104,15 @@ function App() {
           />
 
           <Route
+            path="/admin/calendario"
+            element={
+              <ProtectedRoute roles={['ADMIN']}>
+                <Calendario />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
             path="/docente"
             element={
               <ProtectedRoute roles={['DOCENTE']}>
@@ -121,6 +131,15 @@ function App() {
           />
 
           <Route
+            path="/docente/calendario"
+            element={
+              <ProtectedRoute roles={['DOCENTE']}>
+                <Calendario />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
             path="/estudiante"
             element={
               <ProtectedRoute roles={['ESTUDIANTE']}>
@@ -134,6 +153,15 @@ function App() {
             element={
               <ProtectedRoute roles={['ESTUDIANTE']}>
                 <Notificaciones />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/estudiante/calendario"
+            element={
+              <ProtectedRoute roles={['ESTUDIANTE']}>
+                <Calendario />
               </ProtectedRoute>
             }
           />
