@@ -18,7 +18,10 @@ import Laboratorios from './pages/admin/Laboratorios';
 import Usuarios from './pages/admin/Usuarios';
 import Horarios from './pages/admin/Horarios';
 import Equipos from './pages/admin/Equipos';
+import Reservas from './pages/admin/Reservas';
 import Notificaciones from './pages/Notificaciones';
+import Calendario from './pages/Calendario';
+
 import SolicitarLaboratorio from './pages/docente/SolicitarLaboratorio';
 import MisSolicitudes from './pages/docente/MisSolicitudes';
 import ReportarIncidencia from './pages/Incidencias/ReportarIncidencia';
@@ -66,8 +69,8 @@ function App() {
               <ProtectedRoute roles={['ADMIN']}>
                 <Usuarios />
               </ProtectedRoute>
-            }>
-          </Route>
+            }
+          />
 
           <Route
             path="/admin/horarios"
@@ -88,6 +91,15 @@ function App() {
           />
 
           <Route
+            path="/admin/reservas"
+            element={
+              <ProtectedRoute roles={['ADMIN']}>
+                <Reservas />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
             path="/admin/incidencias"
             element={
               <ProtectedRoute roles={['ADMIN']}>
@@ -101,6 +113,15 @@ function App() {
             element={
               <ProtectedRoute roles={['ADMIN']}>
                 <Notificaciones />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/admin/calendario"
+            element={
+              <ProtectedRoute roles={['ADMIN']}>
+                <Calendario />
               </ProtectedRoute>
             }
           />
@@ -151,6 +172,15 @@ function App() {
           />
 
           <Route
+            path="/docente/calendario"
+            element={
+              <ProtectedRoute roles={['DOCENTE']}>
+                <Calendario />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
             path="/estudiante"
             element={
               <ProtectedRoute roles={['ESTUDIANTE']}>
@@ -173,6 +203,15 @@ function App() {
             element={
               <ProtectedRoute roles={['ESTUDIANTE']}>
                 <Notificaciones />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/estudiante/calendario"
+            element={
+              <ProtectedRoute roles={['ESTUDIANTE']}>
+                <Calendario />
               </ProtectedRoute>
             }
           />

@@ -20,6 +20,10 @@ const horariosRoutes = require('./routes/horarios.routes');
 
 const notificacionesRoutes = require('./routes/notificaciones.routes');
 
+const gestionReservasRoutes = require('./routes/gestionReservas.routes');
+
+const calendarioRoutes = require('./routes/calendario.routes');
+
 const app = express();
 
 // Configuracion del servidor
@@ -57,6 +61,12 @@ app.use('/api/horarios', horariosRoutes);
 
 // Rutas de notificaciones
 app.use('/api/notificaciones', notificacionesRoutes);
+
+// Rutas de gestion de reservas
+app.use('/api/gestion-reservas', gestionReservasRoutes);
+
+// Rutas del calendario semanal
+app.use('/api/calendario', calendarioRoutes);
 
 // Iniciar servidor
 const PORT = process.env.PORT || 3000;
