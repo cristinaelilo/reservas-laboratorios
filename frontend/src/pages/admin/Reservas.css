@@ -325,3 +325,83 @@
     padding: 16px;
   }
 }
+
+
+/* C11 - Ajustes para celulares */
+
+.res-pagina,
+.res-pagina * {
+  box-sizing: border-box;
+}
+
+.res-pagina {
+  width: 100%;
+  min-width: 0;
+}
+
+.res-indicadores {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.res-detalles {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.res-filtros > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.res-tarjeta {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.res-modal {
+  min-width: 0;
+}
+
+.res-primario {
+  background: #203f63;
+}
+
+@media (max-width: 768px) {
+  .res-indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .res-detalles {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 390px) {
+  .res-pagina {
+    width: 100%;
+    padding: 0;
+  }
+
+  .res-indicadores {
+    grid-template-columns: 1fr;
+  }
+
+  .res-encabezado h1 {
+    font-size: 1.4rem;
+  }
+
+  .res-tarjeta {
+    padding: 12px;
+  }
+
+  .res-acciones {
+    flex-direction: column;
+  }
+
+  .res-acciones button {
+    width: 100%;
+  }
+
+  .res-modal {
+    padding: 16px;
+  }
+}

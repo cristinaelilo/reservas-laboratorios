@@ -786,3 +786,264 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* =====================================
+   C11 - PANEL ADMINISTRADOR
+   ===================================== */
+
+.lab-panel-admin {
+  background: #f4f6fa;
+  min-height: 100vh;
+}
+
+.lab-panel-admin .lab-sidebar {
+  background: #203f63;
+  width: 260px;
+}
+
+.lab-panel-admin .lab-sidebar-rol {
+  background: #294d73;
+}
+
+.lab-panel-admin .lab-menu-item {
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.lab-panel-admin .lab-menu-item:hover {
+  background: #365b82;
+  color: white;
+}
+
+.lab-panel-admin .lab-menu-activo {
+  background: #426b94;
+  color: white;
+}
+
+.lab-panel-admin .lab-panel-header {
+  background: white;
+}
+
+.lab-panel-admin .lab-avatar {
+  background: #203f63;
+}
+
+/* Tablas y formularios */
+
+.lab-panel-admin table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.lab-panel-admin .lab-indicador,
+.lab-panel-admin .lab-solicitudes {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.lab-panel-admin input,
+.lab-panel-admin select,
+.lab-panel-admin textarea {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Adaptacion a celulares */
+
+@media (max-width: 768px) {
+  .lab-panel-admin {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .lab-panel-admin .lab-sidebar {
+    width: 100%;
+    height: auto;
+    position: static;
+    padding: 12px;
+  }
+
+  .lab-panel-admin .lab-sidebar-marca {
+    padding: 8px 10px 15px;
+    font-size: 22px;
+  }
+
+  .lab-panel-admin .lab-sidebar-rol {
+    margin: 10px 0;
+    padding: 12px;
+  }
+
+
+.lab-panel-admin .lab-sidebar-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  overflow: visible;
+  padding-bottom: 8px;
+}
+
+.lab-panel-admin .lab-menu-item {
+  min-width: 0;
+  padding: 10px 4px;
+  font-size: 12px;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+
+  .lab-panel-admin .lab-menu-item {
+    flex-shrink: 0;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .lab-panel-admin .lab-cerrar-sesion {
+    margin-top: 8px;
+  }
+
+  .lab-panel-admin .lab-panel-header {
+    padding: 14px;
+  }
+
+  .lab-panel-admin .lab-panel-main {
+    padding: 20px 12px;
+    min-width: 0;
+  }
+
+  .lab-panel-admin .lab-indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .lab-panel-admin .lab-indicador {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .lab-panel-admin .lab-indicador-icono {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+
+  .lab-panel-admin .lab-indicador strong {
+    font-size: 20px;
+  }
+
+  .lab-panel-admin table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 390px) {
+  .lab-panel-admin .lab-indicadores {
+    grid-template-columns: 1fr;
+  }
+
+  .lab-panel-admin .lab-saludo h1 {
+    font-size: 25px;
+  }
+
+  .lab-panel-admin .lab-panel-header h2 {
+    font-size: 15px;
+  }
+}
+
+
+/* C11 - Menu movil tipo Figma */
+
+.lab-menu-abrir,
+.lab-menu-cerrar,
+.lab-menu-overlay {
+  display: none;
+}
+
+@media (max-width: 768px) {
+
+  .lab-panel-admin .lab-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 275px;
+    max-width: 85vw;
+    height: 100dvh;
+    padding: 16px;
+    box-sizing: border-box;
+    z-index: 1200;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    transform: translateX(-105%);
+    transition: transform 0.25s ease;
+  }
+
+  .lab-panel-admin .lab-sidebar.lab-sidebar-abierto {
+    transform: translateX(0);
+  }
+
+  .lab-panel-admin .lab-sidebar-marca {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .lab-panel-admin .lab-menu-cerrar {
+    display: block;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+  }
+
+  .lab-panel-admin .lab-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow: visible;
+  }
+
+  .lab-panel-admin .lab-menu-item {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: left;
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+
+  .lab-panel-admin .lab-cerrar-sesion {
+    margin-top: auto;
+  }
+
+  .lab-menu-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    z-index: 1100;
+  }
+
+  .lab-panel-admin .lab-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .lab-panel-admin .lab-menu-abrir {
+    display: block;
+    border: none;
+    background: transparent;
+    color: #203f63;
+    font-size: 25px;
+    cursor: pointer;
+  }
+
+  .lab-panel-admin .lab-panel-header > div:first-of-type {
+    flex: 1;
+  }
+}

@@ -252,3 +252,89 @@
   .labs-modal-acciones { flex-direction: column-reverse; }
   .labs-modal-acciones .labs-boton { width: 100%; }
 }
+
+
+/* C11 - Adaptacion del panel de laboratorios */
+
+.labs-pagina,
+.labs-pagina * {
+  box-sizing: border-box;
+}
+
+.labs-pagina {
+  width: 100%;
+  min-width: 0;
+}
+
+.labs-grilla {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.labs-tarjeta {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.labs-boton-primario {
+  background: #203f63;
+}
+
+.labs-boton-primario:hover:not(:disabled) {
+  background: #294d73;
+}
+
+.labs-modal {
+  width: 100%;
+  min-width: 0;
+}
+
+.labs-campo input,
+.labs-campo select {
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .labs-pagina {
+    padding: 5px 0 25px;
+  }
+
+  .labs-encabezado {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .labs-encabezado .labs-boton {
+    width: 100%;
+  }
+
+  .labs-tarjeta {
+    padding: 15px;
+  }
+
+  .labs-acciones {
+    justify-content: stretch;
+  }
+
+  .labs-acciones .labs-boton {
+    flex: 1;
+  }
+
+  .labs-modal {
+    padding: 16px;
+    max-height: 90vh;
+  }
+}
+
+@media (max-width: 390px) {
+  .labs-encabezado h1 {
+    font-size: 1.4rem;
+  }
+
+  .labs-tarjeta h3 {
+    font-size: 1rem;
+  }
+
+  .labs-modal-acciones .labs-boton {
+    width: 100%;
+  }
+}
