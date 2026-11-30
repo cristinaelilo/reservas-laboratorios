@@ -3,9 +3,6 @@ export const opcionesEstudiante = [
   'Nueva reserva',
   'Mis reservas',
   { texto: 'Calendario', ruta: '/estudiante/calendario' },
-  'Reportar incidencia',
-  {
-    texto: 'Notificaciones',
-    ruta: '/estudiante/notificaciones'
-  }
+  { texto: 'Reportar incidencia', ruta: '/estudiante/incidencias' },
+  { texto: 'Notificaciones', ruta: '/estudiante/notificaciones' }
 ];

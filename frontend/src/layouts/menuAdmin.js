@@ -8,7 +8,7 @@ export const opcionesAdmin = [
   { texto: 'Usuarios', ruta: '/admin/usuarios' },
   { texto: 'Equipos', ruta: '/admin/equipos' },
   { texto: 'Bloqueos', ruta: '/admin/bloqueos' },
-  'Incidencias',
+  { texto: 'Incidencias', ruta: '/admin/incidencias' },
   { texto: 'Notificaciones', ruta: '/admin/notificaciones' },
   'Reportes',
 ];
