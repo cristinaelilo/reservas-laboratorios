@@ -17,6 +17,7 @@ import EstudianteLayout from './layouts/EstudianteLayout';
 import Laboratorios from './pages/admin/Laboratorios';
 import Usuarios from './pages/admin/Usuarios';
 import Horarios from './pages/admin/Horarios';
+import Equipos from './pages/admin/Equipos';
 
 import './App.css';
 
@@ -68,6 +69,15 @@ function App() {
             element={
               <ProtectedRoute roles={['ADMIN']}>
                 <Horarios />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/admin/equipos"
+            element={
+              <ProtectedRoute roles={['ADMIN']}>
+                <Equipos />
               </ProtectedRoute>
             }
           />

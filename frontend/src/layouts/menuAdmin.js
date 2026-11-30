@@ -5,7 +5,7 @@ export const opcionesAdmin = [
   { texto: 'Horarios', ruta: '/admin/horarios' },
   'Reservas',
   { texto: 'Usuarios', ruta: '/admin/usuarios' },
-  'Equipos',
+  { texto: 'Equipos', ruta: '/admin/equipos' },
   'Bloqueos',
   'Incidencias',
   'Notificaciones',
