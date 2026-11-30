@@ -18,6 +18,8 @@ const usuariosRoutes = require('./routes/usuarios.routes');
 
 const horariosRoutes = require('./routes/horarios.routes');
 
+const bloqueosRoutes = require('./routes/bloqueos.routes');
+
 const app = express();
 
 // Configuración del servidor
@@ -51,6 +53,9 @@ app.use('/api/usuarios', usuariosRoutes);
 
 // Rutas de horarios
 app.use('/api/horarios', horariosRoutes);
+
+// Rutas de bloqueos
+app.use('/api/bloqueos', bloqueosRoutes);
 
 // Iniciar servidor
 const PORT = process.env.PORT || 3000;
