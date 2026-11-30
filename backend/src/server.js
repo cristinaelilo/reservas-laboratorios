@@ -18,6 +18,8 @@ const usuariosRoutes = require('./routes/usuarios.routes');
 
 const horariosRoutes = require('./routes/horarios.routes');
 
+const bloqueosRoutes = require('./routes/bloqueos.routes');
+
 const notificacionesRoutes = require('./routes/notificaciones.routes');
 
 const gestionReservasRoutes = require('./routes/gestionReservas.routes');
@@ -58,6 +60,9 @@ app.use('/api/usuarios', usuariosRoutes);
 
 // Rutas de horarios
 app.use('/api/horarios', horariosRoutes);
+
+// Rutas de bloqueos
+app.use('/api/bloqueos', bloqueosRoutes);
 
 // Rutas de notificaciones
 app.use('/api/notificaciones', notificacionesRoutes);

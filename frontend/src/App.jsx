@@ -18,6 +18,7 @@ import Laboratorios from './pages/admin/Laboratorios';
 import Usuarios from './pages/admin/Usuarios';
 import Horarios from './pages/admin/Horarios';
 import Equipos from './pages/admin/Equipos';
+import Bloqueos from './pages/admin/Bloqueos';
 import Reservas from './pages/admin/Reservas';
 import Notificaciones from './pages/Notificaciones';
 import Calendario from './pages/Calendario';
@@ -86,6 +87,15 @@ function App() {
             element={
               <ProtectedRoute roles={['ADMIN']}>
                 <Equipos />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/admin/bloqueos"
+            element={
+              <ProtectedRoute roles={['ADMIN']}>
+                <Bloqueos />
               </ProtectedRoute>
             }
           />
