@@ -18,9 +18,11 @@ const usuariosRoutes = require('./routes/usuarios.routes');
 
 const horariosRoutes = require('./routes/horarios.routes');
 
+const notificacionesRoutes = require('./routes/notificaciones.routes');
+
 const app = express();
 
-// Configuración del servidor
+// Configuracion del servidor
 app.use(cors());
 app.use(express.json());
 
@@ -29,7 +31,7 @@ app.get('/api/health', (req, res) => {
   res.json({ ok: true });
 });
 
-// Rutas de autenticación
+// Rutas de autenticacion
 app.use('/api/auth', authRoutes);
 
 // Rutas de laboratorios
@@ -46,11 +48,15 @@ app.use('/api/disponibilidad', disponibilidadRoutes);
 
 // Rutas de incidencias
 app.use('/api/incidencias', incidenciasRoutes);
+
 // Rutas de usuarios
 app.use('/api/usuarios', usuariosRoutes);
 
 // Rutas de horarios
 app.use('/api/horarios', horariosRoutes);
+
+// Rutas de notificaciones
+app.use('/api/notificaciones', notificacionesRoutes);
 
 // Iniciar servidor
 const PORT = process.env.PORT || 3000;
