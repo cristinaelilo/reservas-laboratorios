@@ -243,3 +243,112 @@
     gap: 0.6rem;
     margin-top: 1.25rem;
 }
+
+
+/* C11 - Adaptacion responsive de horarios */
+
+.horarios-page,
+.horarios-page * {
+    box-sizing: border-box;
+}
+
+.horarios-page {
+    width: 100%;
+    min-width: 0;
+}
+
+.horarios-grid-dias {
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 270px), 1fr)
+    );
+}
+
+.horarios-select-lab {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.dia-card {
+    min-width: 0;
+}
+
+.dia-card-header {
+    background-color: #203f63;
+}
+
+.horarios-page .btn-labu-primary {
+    background-color: #203f63;
+}
+
+.horarios-page .btn-labu-primary:hover {
+    background-color: #294d73;
+}
+
+.horarios-page .modal-card {
+    box-sizing: border-box;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.horarios-page .form-grupo input,
+.horarios-page .form-grupo select {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+    .horarios-top {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .horarios-selector-bar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px;
+    }
+
+    .horarios-select-lab {
+        width: 100%;
+    }
+
+    .horarios-grid-dias {
+        grid-template-columns: 1fr;
+    }
+
+    .franja-item {
+        flex-wrap: wrap;
+    }
+
+    .horarios-page .modal-card {
+        padding: 16px;
+    }
+
+    .horarios-page .modal-acciones {
+        flex-direction: column;
+    }
+
+    .horarios-page .modal-acciones button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 390px) {
+    .horarios-title {
+        font-size: 1.5rem;
+    }
+
+    .dia-franjas {
+        padding: 12px;
+    }
+
+    .franja-item {
+        padding: 10px;
+    }
+
+    .franja-acciones {
+        flex-wrap: wrap;
+    }
+}

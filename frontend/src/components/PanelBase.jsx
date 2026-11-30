@@ -1,13 +1,14 @@
+
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-// opciones: texto (aún sin pantalla) u objeto { texto, ruta } (navega a esa ruta)
-// saludo: false oculta el bloque "Hola, ..." (útil en pantallas de gestión)
 export default function PanelBase({ titulo, opciones, saludo = true, children }) {
   const { usuario, logout } = useAuth();
   const navigate = useNavigate();
   const { pathname } = useLocation();
+
+  const [menuAbierto, setMenuAbierto] = useState(false);
 
   const roles = {
     ADMIN: 'Administrador',
@@ -37,15 +38,26 @@ export default function PanelBase({ titulo, opciones, saludo = true, children })
     navigate('/login', { replace: true });
   }
 
-  // Opción de menú que navega (div con rol de enlace para conservar los estilos del panel)
+  function cerrarMenu() {
+    setMenuAbierto(false);
+  }
+
   function ItemMenu({ ruta, activo, children: texto }) {
     return (
       <div
         className={`lab-menu-item${activo ? ' lab-menu-activo' : ''}`}
         role="link"
         tabIndex={0}
-        onClick={() => navigate(ruta)}
-        onKeyDown={(e) => e.key === 'Enter' && navigate(ruta)}
+        onClick={() => {
+          navigate(ruta);
+          cerrarMenu();
+        }}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') {
+            navigate(ruta);
+            cerrarMenu();
+          }
+        }}
       >
         {texto}
       </div>
@@ -53,11 +65,17 @@ export default function PanelBase({ titulo, opciones, saludo = true, children })
   }
 
   return (
-    <div className="lab-panel">
+    <div className={`lab-panel ${usuario.rol === 'ADMIN' ? 'lab-panel-admin' : ''}`}>
 
-      {/* Menu lateral */}
+      {usuario.rol === 'ADMIN' && menuAbierto && (
+        <div
+          className="lab-menu-overlay"
+          onClick={cerrarMenu}
+          aria-hidden="true"
+        />
+      )}
 
-      <aside className="lab-sidebar">
+      <aside className={`lab-sidebar ${menuAbierto ? 'lab-sidebar-abierto' : ''}`}>
 
         <div className="lab-sidebar-marca">
           <svg
@@ -73,6 +91,16 @@ export default function PanelBase({ titulo, opciones, saludo = true, children })
           </svg>
 
           LABU
+
+          {usuario.rol === 'ADMIN' && (
+            <button
+              className="lab-menu-cerrar"
+              onClick={cerrarMenu}
+              aria-label="Cerrar menú"
+            >
+              ×
+            </button>
+          )}
         </div>
 
         <div className="lab-sidebar-rol">
@@ -97,7 +125,7 @@ export default function PanelBase({ titulo, opciones, saludo = true, children })
               <ItemMenu
                 key={opcion.ruta}
                 ruta={opcion.ruta}
-                activo={pathname.startsWith(opcion.ruta)}
+                activo={pathname === opcion.ruta}
               >
                 {opcion.texto}
               </ItemMenu>
@@ -115,11 +143,19 @@ export default function PanelBase({ titulo, opciones, saludo = true, children })
 
       </aside>
 
-      {/* Contenido del panel */}
-
       <div className="lab-panel-contenido">
 
         <header className="lab-panel-header">
+
+          {usuario.rol === 'ADMIN' && (
+            <button
+              className="lab-menu-abrir"
+              onClick={() => setMenuAbierto(true)}
+              aria-label="Abrir menú"
+            >
+              ☰
+            </button>
+          )}
 
           <div>
             <h2>Gestión de Laboratorios</h2>

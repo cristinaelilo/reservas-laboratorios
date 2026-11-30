@@ -175,3 +175,77 @@
     min-width: 650px;
   }
 }
+
+
+/* C11 - Responsive del modulo de equipos */
+
+.equipos-resumen,
+.equipos-filtros,
+.equipos-tabla-contenedor {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.equipos-tabla-contenedor {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.equipos-tabla {
+  min-width: 650px;
+}
+
+.equipos-tabla th,
+.equipos-tabla td {
+  box-sizing: border-box;
+}
+
+.equipos-estado.operativo {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.equipos-estado.danado {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.equipos-estado.en_reparacion {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+@media (max-width: 640px) {
+  .equipos-resumen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .equipos-indicador {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .equipos-filtros {
+    flex-direction: column;
+  }
+
+  .equipos-filtros input,
+  .equipos-filtros select {
+    width: 100%;
+  }
+}
+
+@media (max-width: 390px) {
+  .equipos-resumen {
+    grid-template-columns: 1fr;
+  }
+
+  .equipos-indicador {
+    padding: 12px;
+  }
+
+  .equipos-indicador strong {
+    font-size: 1.4rem;
+  }
+}
