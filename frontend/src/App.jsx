@@ -28,6 +28,9 @@ import MisSolicitudes from './pages/docente/MisSolicitudes';
 import ReportarIncidencia from './pages/Incidencias/ReportarIncidencia';
 import GestionIncidencias from './pages/Incidencias/GestionIncidencias';
 
+import NuevaReserva from './pages/estudiante/NuevaReserva';
+import MisReservas from './pages/estudiante/MisReservas';
+
 import './App.css';
 
 function App() {
@@ -195,6 +198,24 @@ function App() {
             element={
               <ProtectedRoute roles={['ESTUDIANTE']}>
                 <EstudianteLayout />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/estudiante/reservas"
+            element={
+              <ProtectedRoute roles={['ESTUDIANTE']}>
+                <NuevaReserva />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/estudiante/mis-reservas"
+            element={
+              <ProtectedRoute roles={['ESTUDIANTE']}>
+                <MisReservas />
               </ProtectedRoute>
             }
           />

@@ -22,7 +22,7 @@ export default function EstudianteLayout() {
                 <p>Módulo del sistema</p>
               ) : (
                 <Link to={opcion.ruta}>
-                  Ver notificaciones
+                  Abrir {texto.toLowerCase()}
                 </Link>
               )}
             </article>
