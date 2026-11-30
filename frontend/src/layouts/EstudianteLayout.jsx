@@ -1,33 +1,34 @@
 import PanelBase from '../components/PanelBase';
+import { opcionesEstudiante } from './menuEstudiante';
+import { Link } from 'react-router-dom';
 
 export default function EstudianteLayout() {
-
-  const opciones = [
-    'Laboratorios',
-    'Nueva reserva',
-    'Mis reservas',
-    'Calendario',
-    'Reportar incidencia',
-    'Notificaciones'
-  ];
-
   return (
     <PanelBase
       titulo="Consulta los laboratorios y organiza tus prácticas."
-      opciones={opciones}
+      opciones={opcionesEstudiante}
     >
-
       <section className="lab-modulos">
+        {opcionesEstudiante.map(opcion => {
+          const texto = typeof opcion === 'string'
+            ? opcion
+            : opcion.texto;
 
-        {opciones.map(opcion => (
-          <article className="lab-modulo" key={opcion}>
-            <h3>{opcion}</h3>
-            <p>Módulo del sistema</p>
-          </article>
-        ))}
+          return (
+            <article className="lab-modulo" key={texto}>
+              <h3>{texto}</h3>
 
+              {typeof opcion === 'string' ? (
+                <p>Módulo del sistema</p>
+              ) : (
+                <Link to={opcion.ruta}>
+                  Ver notificaciones
+                </Link>
+              )}
+            </article>
+          );
+        })}
       </section>
-
     </PanelBase>
   );
 }

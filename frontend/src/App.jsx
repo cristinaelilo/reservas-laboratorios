@@ -18,6 +18,7 @@ import Laboratorios from './pages/admin/Laboratorios';
 import Usuarios from './pages/admin/Usuarios';
 import Horarios from './pages/admin/Horarios';
 import Equipos from './pages/admin/Equipos';
+import Notificaciones from './pages/Notificaciones';
 
 import './App.css';
 
@@ -83,6 +84,15 @@ function App() {
           />
 
           <Route
+            path="/admin/notificaciones"
+            element={
+              <ProtectedRoute roles={['ADMIN']}>
+                <Notificaciones />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
             path="/docente"
             element={
               <ProtectedRoute roles={['DOCENTE']}>
@@ -92,10 +102,28 @@ function App() {
           />
 
           <Route
+            path="/docente/notificaciones"
+            element={
+              <ProtectedRoute roles={['DOCENTE']}>
+                <Notificaciones />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
             path="/estudiante"
             element={
               <ProtectedRoute roles={['ESTUDIANTE']}>
                 <EstudianteLayout />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/estudiante/notificaciones"
+            element={
+              <ProtectedRoute roles={['ESTUDIANTE']}>
+                <Notificaciones />
               </ProtectedRoute>
             }
           />
