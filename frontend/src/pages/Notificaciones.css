@@ -1,0 +1,224 @@
+.notif-pagina {
+  max-width: 1230px;
+  width: 100%;
+  margin: 0 auto;
+  color: #142238;
+}
+
+.notif-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.notif-encabezado h1 {
+  font-size: 2rem;
+  color: #12233f;
+  margin: 0 0 8px;
+}
+
+.notif-encabezado p {
+  color: #64748b;
+  margin: 0;
+}
+
+.notif-boton {
+  background: #1c3659;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 9px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.notif-boton:disabled,
+.notif-leer:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.notif-resumen {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.notif-indicador {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.notif-indicador span {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.notif-indicador strong {
+  font-size: 30px;
+  color: #1c3659;
+}
+
+.notif-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.notif-filtros button {
+  padding: 10px 18px;
+  background: white;
+  color: #475569;
+  border: 1px solid #dce3eb;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.notif-filtros button.notif-activo {
+  background: #1c3659;
+  color: white;
+}
+
+.notif-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.notif-tarjeta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.notif-tarjeta.notif-pendiente {
+  border-left: 4px solid #31659c;
+  background: #f8fbff;
+}
+
+.notif-icono {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e7eef7;
+  color: #1c3659;
+  border-radius: 12px;
+}
+
+.notif-contenido {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.notif-titulo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.notif-titulo h3 {
+  font-size: 16px;
+  margin: 0;
+  color: #1c3659;
+}
+
+.notif-contenido p {
+  margin: 8px 0;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.notif-contenido small {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.notif-etiqueta {
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.notif-etiqueta.nueva {
+  background: #dbeafe;
+  color: #1d4e89;
+}
+
+.notif-etiqueta.leida {
+  background: #edf1f5;
+  color: #526174;
+}
+
+.notif-leer {
+  background: white;
+  border: 1px solid #1c3659;
+  color: #1c3659;
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.notif-vacio {
+  padding: 45px 20px;
+  text-align: center;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  color: #64748b;
+}
+
+.notif-error {
+  padding: 15px;
+  border-radius: 8px;
+  background: #fee2e2;
+  color: #991b1b;
+  margin-bottom: 15px;
+}
+
+.notif-error button {
+  margin-left: 12px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .notif-resumen {
+    grid-template-columns: 1fr;
+  }
+
+  .notif-encabezado h1 {
+    font-size: 1.6rem;
+  }
+
+  .notif-boton {
+    width: 100%;
+  }
+
+  .notif-tarjeta {
+    flex-wrap: wrap;
+    padding: 16px;
+  }
+
+  .notif-leer {
+    width: 100%;
+  }
+}
