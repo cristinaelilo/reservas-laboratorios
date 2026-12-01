@@ -45,4 +45,27 @@ const actualizarEstado = (id, estado) => {
   return obtenerPorId(id);
 };
 
-module.exports = { obtenerPorId, listarPorUsuario, crear, actualizarEstado };
+const finalizarVencidas = (fechaHoy, horaActual) => {
+  const info = db
+    .prepare(
+      `UPDATE reservas
+        SET estado = 'FINALIZADA'
+        WHERE estado = 'APROBADA'
+          AND (
+            fecha < ?
+            OR (
+            fecha = ?
+            AND EXISTS (
+              SELECT 1 FROM horarios h
+              WHERE h.id = reservas.horario_id
+              AND h.hora_fin <= ?
+            )
+          )
+        )`
+    )
+    .run(fechaHoy, fechaHoy, horaActual);
+
+  return info.changes;
+};
+
+module.exports = { obtenerPorId, listarPorUsuario, crear, actualizarEstado, finalizarVencidas };
