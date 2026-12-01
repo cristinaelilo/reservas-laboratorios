@@ -26,6 +26,7 @@ const consultar = (laboratorioId, fecha, { ahora = new Date() } = {}) => {
   const franjas = disp.horariosDelDia(laboratorio.id, diaSemana(fecha)).map((h) => {
     const bloqueos = disp.bloqueosQueSeCruzan(laboratorio.id, fecha, h.hora_inicio, h.hora_fin);
     const puestosOcupados = disp.contarPuestosActivos(laboratorio.id, fecha, h.id);
+    const equiposOcupados = disp.equiposOcupadosEnFranja(laboratorio.id, fecha, h.id);
 
     let estado = 'LIBRE';
     let detalle = null;
@@ -50,6 +51,7 @@ const consultar = (laboratorioId, fecha, { ahora = new Date() } = {}) => {
       detalle,
       puestos_ocupados: puestosOcupados,
       capacidad: laboratorio.capacidad,
+      equipos_ocupados: equiposOcupados
     };
   });
 

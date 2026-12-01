@@ -63,6 +63,17 @@ const reservasDelUsuarioQueSeCruzan = (usuarioId, fecha, horaInicio, horaFin) =>
     )
     .all(usuarioId, fecha, horaFin, horaInicio);
 
+const equiposOcupadosEnFranja = (laboratorioId, fecha, horarioId) =>
+  db
+    .prepare(
+      `SELECT equipo_id FROM reservas
+       WHERE laboratorio_id = ? AND fecha = ? AND horario_id = ?
+         AND tipo = 'PUESTO' AND estado IN ('PENDIENTE','APROBADA')
+         AND equipo_id IS NOT NULL`
+    )
+    .all(laboratorioId, fecha, horarioId)
+    .map((r) => r.equipo_id);
+
 module.exports = {
   obtenerHorario,
   horariosDelDia,
@@ -72,4 +83,5 @@ module.exports = {
   contarPuestosActivos,
   equipoReservado,
   reservasDelUsuarioQueSeCruzan,
+  equiposOcupadosEnFranja
 };
