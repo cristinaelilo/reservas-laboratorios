@@ -15,16 +15,16 @@ export default function PanelBase({ titulo, opciones, saludo = true, children })
     ESTUDIANTE: 'Estudiante'
   };
 
+  const clasesRol = {
+    ADMIN: 'lab-panel-admin',
+    DOCENTE: 'lab-panel-docente',
+    ESTUDIANTE: 'lab-panel-estudiante'
+  };
+
   const rol = roles[usuario.rol];
   const inicio = `/${usuario.rol.toLowerCase()}`;
-  const tieneDrawerMovil = usuario.rol === 'ADMIN' || usuario.rol === 'DOCENTE';
-
-  const claseRol =
-    usuario.rol === 'ADMIN'
-      ? 'lab-panel-admin'
-      : usuario.rol === 'DOCENTE'
-        ? 'lab-panel-docente'
-        : '';
+  const claseRol = clasesRol[usuario.rol] || '';
+  const tieneDrawerMovil = Boolean(clasesRol[usuario.rol]);
 
   const iniciales = usuario.nombre
     .split(' ')
@@ -49,12 +49,16 @@ export default function PanelBase({ titulo, opciones, saludo = true, children })
     setMenuAbierto(false);
   }
 
-  function ItemMenu({ ruta, activo, children: texto }) {
+  function renderizarItem(ruta, texto) {
+    const activo = pathname === ruta;
+
     return (
       <div
+        key={ruta}
         className={`lab-menu-item${activo ? ' lab-menu-activo' : ''}`}
         role="link"
         tabIndex={0}
+        aria-current={activo ? 'page' : undefined}
         onClick={() => {
           navigate(ruta);
           cerrarMenu();
@@ -82,7 +86,10 @@ export default function PanelBase({ titulo, opciones, saludo = true, children })
         />
       )}
 
-      <aside className={`lab-sidebar ${menuAbierto ? 'lab-sidebar-abierto' : ''}`}>
+      <aside
+        id="lab-menu-lateral"
+        className={`lab-sidebar ${menuAbierto ? 'lab-sidebar-abierto' : ''}`}
+      >
 
         <div className="lab-sidebar-marca">
           <svg
@@ -101,6 +108,7 @@ export default function PanelBase({ titulo, opciones, saludo = true, children })
 
           {tieneDrawerMovil && (
             <button
+              type="button"
               className="lab-menu-cerrar"
               onClick={cerrarMenu}
               aria-label="Cerrar menú"
@@ -119,9 +127,7 @@ export default function PanelBase({ titulo, opciones, saludo = true, children })
 
         <nav className="lab-sidebar-nav">
 
-          <ItemMenu ruta={inicio} activo={pathname === inicio}>
-            Panel general
-          </ItemMenu>
+          {renderizarItem(inicio, 'Panel general')}
 
           {opciones.map(opcion =>
             typeof opcion === 'string' ? (
@@ -129,19 +135,14 @@ export default function PanelBase({ titulo, opciones, saludo = true, children })
                 {opcion}
               </div>
             ) : (
-              <ItemMenu
-                key={opcion.ruta}
-                ruta={opcion.ruta}
-                activo={pathname === opcion.ruta}
-              >
-                {opcion.texto}
-              </ItemMenu>
+              renderizarItem(opcion.ruta, opcion.texto)
             )
           )}
 
         </nav>
 
         <button
+          type="button"
           className="lab-cerrar-sesion"
           onClick={cerrarSesion}
         >
@@ -156,9 +157,12 @@ export default function PanelBase({ titulo, opciones, saludo = true, children })
 
           {tieneDrawerMovil && (
             <button
+              type="button"
               className="lab-menu-abrir"
               onClick={() => setMenuAbierto(true)}
               aria-label="Abrir menú"
+              aria-expanded={menuAbierto}
+              aria-controls="lab-menu-lateral"
             >
               ☰
             </button>

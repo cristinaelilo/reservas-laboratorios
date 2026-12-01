@@ -1,0 +1,248 @@
+.estlabs-pagina {
+  max-width: 1300px;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+.estlabs-encabezado {
+  margin-bottom: 25px;
+}
+
+.estlabs-encabezado h1 {
+  color: #393451;
+  font-size: 30px;
+  margin: 0 0 10px;
+}
+
+.estlabs-encabezado p {
+  color: #747184;
+  font-size: 15px;
+  margin: 0;
+}
+
+/* Indicadores */
+
+.estlabs-resumen {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.estlabs-indicador {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #eae4f2;
+  color: #625477;
+  border-radius: 13px;
+  padding: 22px;
+}
+
+.estlabs-indicador span {
+  font-size: 14px;
+}
+
+.estlabs-indicador strong {
+  font-size: 30px;
+}
+
+.estlabs-indicador.disponible {
+  background: #e0ebe5;
+  color: #42634c;
+}
+
+.estlabs-indicador.mantenimiento {
+  background: #f5ecd9;
+  color: #856b3d;
+}
+
+/* Buscador y filtros */
+
+.estlabs-filtros {
+  display: flex;
+  gap: 15px;
+  padding: 18px;
+  background: white;
+  border: 1px solid #e3deeb;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+.estlabs-filtros input,
+.estlabs-filtros select {
+  padding: 12px;
+  border: 1px solid #ddd7e7;
+  border-radius: 8px;
+  background: #f8f7fb;
+  color: #393451;
+  font-size: 14px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.estlabs-filtros input {
+  flex: 1;
+}
+
+/* Tarjetas */
+
+.estlabs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.estlabs-tarjeta {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border: 1px solid #e3deeb;
+  border-radius: 15px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.estlabs-portada {
+  display: grid;
+  place-items: center;
+  height: 145px;
+  background: #eae4f2;
+  color: #716487;
+}
+
+.estlabs-contenido {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 22px;
+}
+
+.estlabs-contenido h2 {
+  color: #393451;
+  font-size: 19px;
+  margin: 16px 0;
+}
+
+.estlabs-estado {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.estlabs-estado.disponible {
+  background: #e0ebe5;
+  color: #42634c;
+}
+
+.estlabs-estado.mantenimiento {
+  background: #f5ecd9;
+  color: #856b3d;
+}
+
+.estlabs-datos {
+  color: #747184;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.estlabs-datos strong {
+  color: #393451;
+}
+
+.estlabs-acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.estlabs-boton {
+  display: block;
+  text-align: center;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.estlabs-boton.principal {
+  background: #625477;
+  color: white;
+}
+
+.estlabs-boton.principal:hover {
+  background: #514361;
+  color: white;
+}
+
+.estlabs-boton.secundario {
+  background: #f2eef7;
+  color: #625477;
+}
+
+.estlabs-boton.secundario:hover {
+  background: #e6ddef;
+}
+
+.estlabs-mensaje {
+  padding: 25px;
+  text-align: center;
+  color: #747184;
+  background: white;
+  border-radius: 12px;
+}
+
+.estlabs-error {
+  padding: 15px;
+  color: #91535f;
+  background: #f3e3e6;
+  border-radius: 8px;
+}
+
+/* Tablets */
+
+@media (max-width: 1100px) {
+  .estlabs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Celulares */
+
+@media (max-width: 768px) {
+  .estlabs-encabezado h1 {
+    font-size: 25px;
+  }
+
+  .estlabs-resumen {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .estlabs-indicador {
+    padding: 16px;
+  }
+
+  .estlabs-filtros {
+    flex-direction: column;
+  }
+
+  .estlabs-filtros input,
+  .estlabs-filtros select {
+    width: 100%;
+  }
+
+  .estlabs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .estlabs-contenido {
+    padding: 18px;
+  }
+}
