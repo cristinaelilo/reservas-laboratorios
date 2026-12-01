@@ -2,6 +2,8 @@ const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
 
+const { iniciarCronReservas } = require('./jobs/reservas.cron');
+
 const authRoutes = require('./routes/auth.routes');
 
 const laboratoriosRoutes = require('./routes/laboratorios.routes');
@@ -83,4 +85,5 @@ const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
   console.log(`API escuchando en http://localhost:${PORT}`);
+  iniciarCronReservas();
 });
