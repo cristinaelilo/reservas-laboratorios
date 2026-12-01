@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -18,6 +17,14 @@ export default function PanelBase({ titulo, opciones, saludo = true, children })
 
   const rol = roles[usuario.rol];
   const inicio = `/${usuario.rol.toLowerCase()}`;
+  const tieneDrawerMovil = usuario.rol === 'ADMIN' || usuario.rol === 'DOCENTE';
+
+  const claseRol =
+    usuario.rol === 'ADMIN'
+      ? 'lab-panel-admin'
+      : usuario.rol === 'DOCENTE'
+        ? 'lab-panel-docente'
+        : '';
 
   const iniciales = usuario.nombre
     .split(' ')
@@ -65,9 +72,9 @@ export default function PanelBase({ titulo, opciones, saludo = true, children })
   }
 
   return (
-    <div className={`lab-panel ${usuario.rol === 'ADMIN' ? 'lab-panel-admin' : ''}`}>
+    <div className={`lab-panel ${claseRol}`.trim()}>
 
-      {usuario.rol === 'ADMIN' && menuAbierto && (
+      {tieneDrawerMovil && menuAbierto && (
         <div
           className="lab-menu-overlay"
           onClick={cerrarMenu}
@@ -92,7 +99,7 @@ export default function PanelBase({ titulo, opciones, saludo = true, children })
 
           LABU
 
-          {usuario.rol === 'ADMIN' && (
+          {tieneDrawerMovil && (
             <button
               className="lab-menu-cerrar"
               onClick={cerrarMenu}
@@ -147,7 +154,7 @@ export default function PanelBase({ titulo, opciones, saludo = true, children })
 
         <header className="lab-panel-header">
 
-          {usuario.rol === 'ADMIN' && (
+          {tieneDrawerMovil && (
             <button
               className="lab-menu-abrir"
               onClick={() => setMenuAbierto(true)}
