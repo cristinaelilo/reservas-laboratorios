@@ -1,4 +1,4 @@
-/* Diseño del inicio de sesión LABU */
+﻿/* DiseÃ±o del inicio de sesiÃ³n LABU */
 
 .lab-login {
   display: grid;
@@ -8,7 +8,7 @@
   color: #142238;
 }
 
-/* Sección izquierda */
+/* SecciÃ³n izquierda */
 
 .lab-presentacion {
   background: #112942;
@@ -87,7 +87,7 @@
   margin: 30px 0 45px;
 }
 
-/* Tarjeta de gestión centralizada */
+/* Tarjeta de gestiÃ³n centralizada */
 
 .lab-beneficio {
   display: flex;
@@ -128,7 +128,7 @@
   z-index: 1;
 }
 
-/* Sección derecha */
+/* SecciÃ³n derecha */
 
 .lab-acceso {
   display: flex;
@@ -201,7 +201,7 @@
   box-shadow: 0 0 0 3px #1c365910;
 }
 
-/* Botón ingresar */
+/* BotÃ³n ingresar */
 
 .lab-ingresar {
   display: flex;
@@ -267,7 +267,7 @@
   background: #dde4ed;
 }
 
-/* Accesos de demostración */
+/* Accesos de demostraciÃ³n */
 
 .lab-accesos-demo {
   display: grid;
@@ -334,7 +334,7 @@
   color: #1c3659;
 }
 
-/* Adaptación a tablets */
+/* AdaptaciÃ³n a tablets */
 
 @media (max-width: 1100px) {
   .lab-acceso {
@@ -351,7 +351,7 @@
   }
 }
 
-/* Adaptación a celulares */
+/* AdaptaciÃ³n a celulares */
 
 @media (max-width: 768px) {
   .lab-login {
@@ -408,9 +408,6 @@
   }
 }
 
-/* =================================
-   PANELES LABU
-   ================================= */
 
 .lab-panel {
   display: flex;
@@ -789,10 +786,6 @@
 }
 
 
-/* =====================================
-   C11 - PANEL ADMINISTRADOR
-   ===================================== */
-
 .lab-panel-admin {
   background: #f4f6fa;
   min-height: 100vh;
@@ -1150,7 +1143,7 @@ Panel Docente y Responsive
   color: #0f3d3e;
 }
 
-/* Adaptación responsive del Panel Docente */
+/* AdaptaciÃ³n responsive del Panel Docente */
 
 @media (max-width: 1024px) {
   .lab-panel-docente .lab-modulos {
@@ -1760,4 +1753,109 @@ Panel Docente y Responsive
     height: 36px;
   }
 
+}
+
+.lab-solicitudes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.lab-ver-todas {
+  color: #2563a9;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.lab-ver-todas:hover {
+  text-decoration: underline;
+}
+
+.lab-tabla-contenedor {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.lab-tabla-solicitudes {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.lab-tabla-solicitudes th {
+  padding: 15px 20px;
+  background: #f7f9fc;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lab-tabla-solicitudes td {
+  padding: 17px 20px;
+  border-top: 1px solid #e8edf3;
+  color: #475569;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.lab-tabla-solicitudes td strong {
+  color: #26364b;
+}
+
+.lab-estado {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.lab-estado-pendiente {
+  background: #fff4dc;
+  color: #a66b00;
+}
+
+.lab-estado-aprobada {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.lab-estado-rechazada {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.lab-estado-finalizada {
+  background: #e0e7ff;
+  color: #4338ca;
+}
+
+.lab-estado-cancelada {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.lab-panel-error {
+  background: #fee2e2;
+  color: #b91c1c;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .lab-solicitudes-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .lab-tabla-solicitudes th,
+  .lab-tabla-solicitudes td {
+    padding: 12px;
+  }
 }
