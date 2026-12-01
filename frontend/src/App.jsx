@@ -20,11 +20,14 @@ import Horarios from './pages/admin/Horarios';
 import Equipos from './pages/admin/Equipos';
 import Bloqueos from './pages/admin/Bloqueos';
 import Reservas from './pages/admin/Reservas';
+import Reportes from './pages/admin/Reportes';
+
 import Notificaciones from './pages/Notificaciones';
 import Calendario from './pages/Calendario';
 
 import SolicitarLaboratorio from './pages/docente/SolicitarLaboratorio';
 import MisSolicitudes from './pages/docente/MisSolicitudes';
+
 import ReportarIncidencia from './pages/Incidencias/ReportarIncidencia';
 import GestionIncidencias from './pages/Incidencias/GestionIncidencias';
 
@@ -135,6 +138,15 @@ function App() {
             element={
               <ProtectedRoute roles={['ADMIN']}>
                 <Calendario />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/admin/reportes"
+            element={
+              <ProtectedRoute roles={['ADMIN']}>
+                <Reportes />
               </ProtectedRoute>
             }
           />
