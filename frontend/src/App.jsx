@@ -33,6 +33,7 @@ import GestionIncidencias from './pages/Incidencias/GestionIncidencias';
 
 import NuevaReserva from './pages/estudiante/NuevaReserva';
 import MisReservas from './pages/estudiante/MisReservas';
+import LaboratoriosEstudiante from './pages/LaboratoriosEstudiante';
 
 import './App.css';
 
@@ -41,6 +42,8 @@ function App() {
     <BrowserRouter>
       <AuthProvider>
         <Routes>
+
+          {/* Rutas generales */}
 
           <Route
             path="/"
@@ -51,6 +54,8 @@ function App() {
             path="/login"
             element={<Login />}
           />
+
+          {/* Rutas del administrador */}
 
           <Route
             path="/admin"
@@ -151,6 +156,8 @@ function App() {
             }
           />
 
+          {/* Rutas del docente */}
+
           <Route
             path="/docente"
             element={
@@ -205,11 +212,22 @@ function App() {
             }
           />
 
+          {/* Rutas del estudiante */}
+
           <Route
             path="/estudiante"
             element={
               <ProtectedRoute roles={['ESTUDIANTE']}>
                 <EstudianteLayout />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/estudiante/laboratorios"
+            element={
+              <ProtectedRoute roles={['ESTUDIANTE']}>
+                <LaboratoriosEstudiante />
               </ProtectedRoute>
             }
           />
@@ -258,6 +276,8 @@ function App() {
               </ProtectedRoute>
             }
           />
+
+          {/* Ruta no encontrada */}
 
           <Route
             path="*"

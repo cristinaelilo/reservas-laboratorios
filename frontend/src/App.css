@@ -1049,9 +1049,9 @@
   }
 }
 
-/* =====================================
+/*
 Panel Docente y Responsive
-   ===================================== */
+   */
 
 .lab-panel-docente {
   background: #f2f7f7;
@@ -1256,4 +1256,508 @@ Panel Docente y Responsive
     width: 100%;
     text-align: center;
   }
+}
+
+/* 
+   D11 - PANEL ESTUDIANTE RESPONSIVE
+  */
+
+.lab-panel-estudiante {
+  background: #f6f5fa;
+  min-height: 100vh;
+}
+
+.lab-panel-estudiante .lab-sidebar {
+  background: #393451;
+  width: 260px;
+}
+
+.lab-panel-estudiante .lab-sidebar-marca svg {
+  color: #d4c8ed;
+}
+
+.lab-panel-estudiante .lab-sidebar-rol {
+  background: #514968;
+  border: 1px solid #ffffff15;
+}
+
+.lab-panel-estudiante .lab-sidebar-rol small {
+  color: #d9d1e8;
+}
+
+.lab-panel-estudiante .lab-menu-item {
+  color: #e0dbea;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.lab-panel-estudiante .lab-menu-item:hover {
+  background: #514968;
+  color: white;
+}
+
+.lab-panel-estudiante .lab-menu-activo {
+  background: #716487;
+  color: white;
+  font-weight: 600;
+}
+
+.lab-panel-estudiante .lab-cerrar-sesion {
+  color: #e0dbea;
+}
+
+.lab-panel-estudiante .lab-cerrar-sesion:hover {
+  background: #514968;
+  color: white;
+}
+
+.lab-panel-estudiante .lab-avatar {
+  background: #716487;
+}
+
+.lab-panel-estudiante .lab-fecha {
+  color: #716487;
+}
+
+.lab-panel-estudiante .lab-saludo h1 {
+  color: #393451;
+}
+
+.lab-panel-estudiante .lab-panel-main {
+  max-width: 1400px;
+  margin: 0 auto;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Tarjeta de bienvenida */
+
+.est-bienvenida {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 32px;
+  border: 1px solid #e1d9ec;
+  border-radius: 18px;
+  background: #eae4f2;
+  margin-bottom: 32px;
+}
+
+.est-bienvenida-texto {
+  max-width: 680px;
+}
+
+.est-etiqueta {
+  display: inline-block;
+  color: #655578;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.est-bienvenida h2 {
+  font-size: 27px;
+  line-height: 1.3;
+  color: #393451;
+  margin: 12px 0;
+}
+
+.est-bienvenida p {
+  color: #625b73;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 0 22px;
+}
+
+.est-bienvenida-icono {
+  display: grid;
+  place-items: center;
+  width: 155px;
+  height: 155px;
+  flex-shrink: 0;
+  background: #ffffff70;
+  border-radius: 50%;
+  color: #716487;
+}
+
+.est-boton-principal {
+  display: inline-block;
+  background: #625477;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 12px 22px;
+  border-radius: 9px;
+  transition: background 0.2s;
+}
+
+.est-boton-principal:hover {
+  background: #514361;
+  color: white;
+}
+
+/* Accesos rapidos */
+
+.est-seccion-titulo {
+  margin-bottom: 20px;
+}
+
+.est-seccion-titulo h2 {
+  color: #393451;
+  font-size: 22px;
+  margin: 0 0 8px;
+}
+
+.est-seccion-titulo p {
+  color: #747184;
+  font-size: 14px;
+  margin: 0;
+}
+
+.est-modulos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.est-modulo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  background: white;
+  border: 1px solid #e3deeb;
+  border-radius: 15px;
+  padding: 23px;
+  box-sizing: border-box;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.est-modulo:hover {
+  border-color: #b9abc9;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px #39345108;
+}
+
+.est-icono {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 12px;
+}
+
+.est-lavanda {
+  background: #eae4f2;
+  color: #716487;
+}
+
+.est-verde {
+  background: #e0ebe5;
+  color: #42634c;
+}
+
+.est-azul {
+  background: #e2eaf3;
+  color: #496783;
+}
+
+.est-rosa {
+  background: #f3e3e6;
+  color: #91535f;
+}
+
+.est-arena {
+  background: #f5ecd9;
+  color: #856b3d;
+}
+
+.est-modulo h3 {
+  font-size: 17px;
+  color: #393451;
+  margin: 17px 0 10px;
+}
+
+.est-modulo p {
+  font-size: 14px;
+  color: #747184;
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+
+.est-modulo-enlace {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #f2eef7;
+  color: #625477;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  margin-top: auto;
+}
+
+.est-modulo-enlace:hover {
+  background: #e6ddef;
+  color: #393451;
+}
+
+.est-modulo-pendiente {
+  font-size: 12px;
+  color: #747184;
+  margin-top: auto;
+}
+
+/* Recomendaciones */
+
+.est-recomendacion {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: white;
+  border: 1px solid #e3deeb;
+  border-radius: 14px;
+  padding: 22px;
+  margin-top: 25px;
+}
+
+.est-recomendacion h3 {
+  color: #393451;
+  font-size: 16px;
+  margin: 0 0 6px;
+}
+
+.est-recomendacion p {
+  color: #747184;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.est-recomendacion a {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: #625477;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lab-panel-estudiante a:focus-visible,
+.lab-panel-estudiante button:focus-visible,
+.lab-panel-estudiante [role="link"]:focus-visible {
+  outline: 3px solid #a99ac1;
+  outline-offset: 3px;
+}
+
+/* Adaptacion a tablets */
+
+@media (max-width: 1100px) {
+
+  .est-modulos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .est-bienvenida {
+    padding: 25px;
+  }
+
+  .est-bienvenida-icono {
+    width: 120px;
+    height: 120px;
+  }
+
+}
+
+/* Adaptacion a celulares */
+
+@media (max-width: 768px) {
+
+  .lab-panel-estudiante {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .lab-panel-estudiante .lab-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 275px;
+    max-width: 85vw;
+    height: 100dvh;
+    padding: 16px;
+    box-sizing: border-box;
+    z-index: 1200;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    visibility: hidden;
+    transform: translateX(-105%);
+    transition: transform 0.25s ease, visibility 0.25s;
+  }
+
+  .lab-panel-estudiante .lab-sidebar.lab-sidebar-abierto {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .lab-panel-estudiante .lab-sidebar-marca {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px 15px;
+    font-size: 22px;
+  }
+
+  .lab-panel-estudiante .lab-menu-cerrar {
+    display: block;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+  }
+
+  .lab-panel-estudiante .lab-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow: visible;
+  }
+
+  .lab-panel-estudiante .lab-menu-item {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+
+  .lab-panel-estudiante .lab-cerrar-sesion {
+    margin-top: auto;
+  }
+
+  .lab-panel-estudiante .lab-menu-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    z-index: 1100;
+  }
+
+  .lab-panel-estudiante .lab-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .lab-panel-estudiante .lab-menu-abrir {
+    display: block;
+    border: none;
+    background: transparent;
+    color: #393451;
+    font-size: 25px;
+    cursor: pointer;
+  }
+
+  .lab-panel-estudiante .lab-panel-header > div:first-of-type {
+    flex: 1;
+  }
+
+  .lab-panel-estudiante .lab-panel-header h2 {
+    font-size: 15px;
+  }
+
+  .lab-panel-estudiante .lab-panel-header p {
+    font-size: 11px;
+  }
+
+  .lab-panel-estudiante .lab-panel-main {
+    padding: 22px 15px;
+  }
+
+  .lab-panel-estudiante .lab-saludo h1 {
+    font-size: 27px;
+  }
+
+  .lab-panel-estudiante .lab-saludo-descripcion {
+    font-size: 14px;
+  }
+
+  .est-bienvenida {
+    padding: 22px;
+    margin-bottom: 25px;
+  }
+
+  .est-bienvenida h2 {
+    font-size: 22px;
+  }
+
+  .est-bienvenida-icono {
+    display: none;
+  }
+
+  .est-boton-principal {
+    display: block;
+    text-align: center;
+  }
+
+  .est-modulos {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .est-modulo {
+    padding: 20px;
+  }
+
+  .est-recomendacion {
+    flex-wrap: wrap;
+    padding: 18px;
+  }
+
+  .est-recomendacion > div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .est-recomendacion a {
+    width: 100%;
+    text-align: center;
+    padding: 10px;
+    box-sizing: border-box;
+    background: #f2eef7;
+    border-radius: 8px;
+  }
+
+}
+
+@media (max-width: 390px) {
+
+  .lab-panel-estudiante .lab-panel-main {
+    padding: 18px 12px;
+  }
+
+  .est-bienvenida {
+    padding: 18px;
+  }
+
+  .est-bienvenida h2 {
+    font-size: 20px;
+  }
+
+  .lab-panel-estudiante .lab-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
 }
