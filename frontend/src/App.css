@@ -407,6 +407,7 @@
     font-size: 13px;
   }
 }
+
 /* =================================
    PANELES LABU
    ================================= */
@@ -875,22 +876,22 @@
   }
 
 
-.lab-panel-admin .lab-sidebar-nav {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  overflow: visible;
-  padding-bottom: 8px;
-}
+  .lab-panel-admin .lab-sidebar-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    overflow: visible;
+    padding-bottom: 8px;
+  }
 
-.lab-panel-admin .lab-menu-item {
-  min-width: 0;
-  padding: 10px 4px;
-  font-size: 12px;
-  text-align: center;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
+  .lab-panel-admin .lab-menu-item {
+    min-width: 0;
+    padding: 10px 4px;
+    font-size: 12px;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
 
 
   .lab-panel-admin .lab-menu-item {
@@ -1043,7 +1044,216 @@
     cursor: pointer;
   }
 
-  .lab-panel-admin .lab-panel-header > div:first-of-type {
+  .lab-panel-admin .lab-panel-header>div:first-of-type {
     flex: 1;
+  }
+}
+
+/* =====================================
+Panel Docente y Responsive
+   ===================================== */
+
+.lab-panel-docente {
+  background: #f2f7f7;
+  min-height: 100vh;
+}
+
+.lab-panel-docente .lab-sidebar {
+  background: #0f3d3e;
+  width: 260px;
+}
+
+.lab-panel-docente .lab-sidebar-marca svg {
+  color: #7ad4ce;
+}
+
+.lab-panel-docente .lab-sidebar-rol {
+  background: #175253;
+  border: 1px solid #ffffff1a;
+}
+
+.lab-panel-docente .lab-sidebar-rol small {
+  color: #9ed8d3;
+}
+
+.lab-panel-docente .lab-menu-item {
+  border-radius: 8px;
+  color: #cde6e4;
+  transition: 0.2s;
+}
+
+.lab-panel-docente .lab-menu-item:hover {
+  background: #1b5e60;
+  color: white;
+}
+
+.lab-panel-docente .lab-menu-activo {
+  background: #008b80;
+  color: white;
+  font-weight: 600;
+}
+
+.lab-panel-docente .lab-cerrar-sesion {
+  color: #cde6e4;
+}
+
+.lab-panel-docente .lab-cerrar-sesion:hover {
+  background: #1b5e60;
+  color: white;
+}
+
+.lab-panel-docente .lab-avatar {
+  background: #008b80;
+}
+
+.lab-panel-docente .lab-fecha {
+  color: #008b80;
+}
+
+.lab-panel-docente .lab-modulo {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 3px solid #008b80;
+}
+
+.lab-panel-docente .lab-modulo:hover {
+  border-color: #008b80;
+  transform: translateY(-2px);
+}
+
+.lab-modulo-enlace {
+  display: inline-block;
+  margin-top: 4px;
+  color: #008b80;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lab-modulo-enlace:hover {
+  color: #0f3d3e;
+  text-decoration: underline;
+}
+
+.lab-panel-docente .modulo-boton {
+  background: #008b80;
+}
+
+.lab-panel-docente .modulo-boton:hover {
+  background: #0f3d3e;
+}
+
+.lab-panel-docente .modulo-encabezado h1,
+.lab-panel-docente .modulo-subtitulo h2 {
+  color: #0f3d3e;
+}
+
+/* Adaptación responsive del Panel Docente */
+
+@media (max-width: 1024px) {
+  .lab-panel-docente .lab-modulos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .lab-panel-docente {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .lab-panel-docente .lab-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 275px;
+    max-width: 85vw;
+    height: 100dvh;
+    padding: 16px;
+    box-sizing: border-box;
+    z-index: 1200;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    transform: translateX(-105%);
+    transition: transform 0.25s ease;
+  }
+
+  .lab-panel-docente .lab-sidebar.lab-sidebar-abierto {
+    transform: translateX(0);
+  }
+
+  .lab-panel-docente .lab-sidebar-marca {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px 15px;
+    font-size: 22px;
+  }
+
+  .lab-panel-docente .lab-menu-cerrar {
+    display: block;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+  }
+
+  .lab-panel-docente .lab-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow: visible;
+  }
+
+  .lab-panel-docente .lab-menu-item {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: left;
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+
+  .lab-panel-docente .lab-cerrar-sesion {
+    margin-top: auto;
+  }
+
+  .lab-panel-docente .lab-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .lab-panel-docente .lab-menu-abrir {
+    display: block;
+    border: none;
+    background: transparent;
+    color: #0f3d3e;
+    font-size: 25px;
+    cursor: pointer;
+  }
+
+  .lab-panel-docente .lab-panel-header>div:first-of-type {
+    flex: 1;
+  }
+
+  .lab-panel-docente .lab-panel-main {
+    padding: 20px 14px;
+    min-width: 0;
+  }
+
+  .lab-panel-docente .lab-modulos {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .lab-panel-docente .modulo-boton {
+    width: 100%;
+    text-align: center;
   }
 }
