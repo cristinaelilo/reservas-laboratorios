@@ -30,6 +30,8 @@ const estReservasRoutes = require('./routes/reservas.routes'); // Gestiona reser
 
 const calendarioRoutes = require('./routes/calendario.routes');
 
+const reportesRoutes = require('./routes/reportes.routes');
+
 const app = express();
 
 // Configuracion del servidor
@@ -79,6 +81,9 @@ app.use('/api/reservas', estReservasRoutes);
 
 // Rutas del calendario semanal
 app.use('/api/calendario', calendarioRoutes);
+
+// Rutas de reportes del Admin
+app.use('/api/reportes', reportesRoutes);
 
 // Iniciar servidor
 const PORT = process.env.PORT || 3000;
