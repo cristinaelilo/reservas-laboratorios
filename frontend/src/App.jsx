@@ -27,6 +27,7 @@ import Calendario from './pages/Calendario';
 
 import SolicitarLaboratorio from './pages/docente/SolicitarLaboratorio';
 import MisSolicitudes from './pages/docente/MisSolicitudes';
+import LaboratoriosDocente from './pages/docente/Laboratorios';
 
 import ReportarIncidencia from './pages/Incidencias/ReportarIncidencia';
 import GestionIncidencias from './pages/Incidencias/GestionIncidencias';
@@ -172,6 +173,15 @@ function App() {
             element={
               <ProtectedRoute roles={['DOCENTE']}>
                 <SolicitarLaboratorio />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/docente/laboratorios"
+            element={
+              <ProtectedRoute roles={['DOCENTE']}>
+                <LaboratoriosDocente />
               </ProtectedRoute>
             }
           />
